@@ -1,0 +1,176 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    max-width: 860px;
+    width: 100%;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.catalog {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* product card */
+.product {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #eef0f4;
+    align-items: center;
+    background: #ffffff;
+}
+
+.product-select {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    flex: 1;
+}
+
+/* скрываем оригинальные чекбоксы, но оставляем доступность */
+.product-select input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+}
+
+/* эскиз устройства */
+.iphone-image {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #f0f0f0;
+    font-size: 32px;
+}
+.iphone-image::before { content: "📱"; }
+
+/* информация по товару */
+.iphone-info h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.muted {
+    margin-top: 6px;
+    color: #0071e3;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    background: #ff3b30;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* контролы товара */
+.product-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* количество, селекты, checkbox-опции */
+.qty {
+    width: 84px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    font-size: 14px;
+}
+
+.opt-select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    font-size: 14px;
+}
+
+/* подсчёт по товару */
+.subtotal {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* итоговая панель */
+.result {
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    color: white;
+    margin-top: 12px;
+}
+
+.result h2 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.price {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+    .product {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .product-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .subtotal {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}

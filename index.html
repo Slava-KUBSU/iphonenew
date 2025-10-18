@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор iPhone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calculator">
+    <h1>🛒 Калькулятор стоимости iPhone</h1>
+
+    <form id="calcForm">
+      <!-- Товар 1 -->
+      <div class="product" data-base="79990">
+        <label class="product-select">
+          <input type="checkbox" class="choose">
+          <div class="iphone-image"></div>
+          <div class="iphone-info">
+            <h3>iPhone 17</h3>
+            <p class="muted">79 990 ₽</p>
+          </div>
+        </label>
+        <div class="product-controls">
+          <label>Количество:
+            <input type="number" class="qty" min="1" value="1">
+          </label>
+        </div>
+      </div>
+
+      <!-- Товар 2 -->
+      <div class="product" data-base="99990">
+        <label class="product-select">
+          <input type="checkbox" class="choose">
+          <div class="iphone-image"></div>
+          <div class="iphone-info">
+            <h3>iPhone 17 Pro</h3>
+            <p class="muted">99 990 ₽</p>
+          </div>
+        </label>
+        <div class="product-controls">
+          <label>Количество:
+            <input type="number" class="qty" min="1" value="1">
+          </label>
+          <label>Опция:
+            <select class="opt">
+              <option value="0">Стандарт (0 ₽)</option>
+              <option value="5000">+Больше памяти (+5 000 ₽)</option>
+              <option value="10000">+Максимум памяти (+10 000 ₽)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Товар 3 -->
+      <div class="product" data-base="119990">
+        <label class="product-select">
+          <input type="checkbox" class="choose">
+          <div class="iphone-image"></div>
+          <div class="iphone-info">
+            <h3>iPhone 17 Pro Max</h3>
+            <p class="muted">119 990 ₽</p>
+          </div>
+        </label>
+        <div class="product-controls">
+          <label>Количество:
+            <input type="number" class="qty" min="1" value="1">
+          </label>
+          <label>
+            <input type="checkbox" class="case" value="8000">
+            Защищённый кейс (+8 000 ₽)
+          </label>
+        </div>
+      </div>
+    </form>
+
+    <div class="result">
+      <h2>💰 Итоговая стоимость:</h2>
+      <div class="price" id="total">0 ₽</div>
+    </div>
+  </div>
+
+  <script>
+    function formatRub(n){return n.toLocaleString('ru-RU')+' ₽';}
+    function calcTotal(){
+      let total=0;
+      document.querySelectorAll('.product').forEach(p=>{
+        const check=p.querySelector('.choose');
+        const qty=p.querySelector('.qty');
+        const opt=p.querySelector('.opt');
+        const caseBox=p.querySelector('.case');
+        if(check && check.checked){
+          let price=parseInt(p.dataset.base)||0;
+          if(opt) price+=parseInt(opt.value)||0;
+          if(caseBox && caseBox.checked) price+=parseInt(caseBox.value)||0;
+          total+=price*(parseInt(qty.value)||1);
+        }
+      });
+      document.getElementById('total').textContent=formatRub(total);
+    }
+    document.addEventListener('input',calcTotal);
+    calcTotal();
+  </script>
+</body>
+</html>
